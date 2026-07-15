@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MpMoveCategories - Manuale del modulo</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            color: #363a41;
+            line-height: 1.6;
+        }
+        h1 { color: #25b9d7; border-bottom: 2px solid #25b9d7; padding-bottom: 10px; }
+        h2 { color: #2c3e50; margin-top: 30px; }
+        h3 { color: #34495e; }
+        code { background: #f5f8fa; padding: 2px 6px; border-radius: 3px; font-size: 13px; }
+        pre { background: #f5f8fa; padding: 15px; border-radius: 5px; overflow-x: auto; }
+        pre code { background: none; padding: 0; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #dbe6e9; padding: 8px 12px; text-align: left; }
+        th { background: #f5f8fa; font-weight: 600; }
+        .btn-demo {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #fff;
+            margin: 2px;
+        }
+        .btn-associa { background: #337ab7; }
+        .btn-rigenera { background: #f0ad4e; }
+        .btn-elimina { background: #d9534f; }
+        .note { background: #d9edf7; border: 1px solid #bce8f1; border-radius: 4px; padding: 15px; margin: 15px 0; }
+        .warning { background: #fcf8e3; border: 1px solid #faebcc; border-radius: 4px; padding: 15px; margin: 15px 0; }
+    </style>
+</head>
+<body>
+
+<h1>MpMoveCategories &mdash; Manuale del modulo</h1>
+
+<p><strong>Versione:</strong> 1.0.0<br>
+<strong>Autore:</strong> MpSoft<br>
+<strong>Compatibilit&agrave;:</strong> PrestaShop 1.7.8.x</p>
+
+<hr>
+
+<h2>1. Descrizione</h2>
+
+<p>Il modulo <strong>MpMoveCategories</strong> permette di gestire in massa le associazioni tra prodotti e categorie direttamente dal backoffice di PrestaShop. &Egrave; possibile:</p>
+<ul>
+    <li>Impostare la <strong>categoria di default</strong> per uno o pi&ugrave; prodotti</li>
+    <li>Associare <strong>categorie aggiuntive</strong> ai prodotti selezionati</li>
+    <li><strong>Rigenerare</strong> le categorie associate (rimuovendo quelle esistenti e applicando solo quelle selezionate)</li>
+    <li><strong>Eliminare</strong> categorie specifiche dai prodotti selezionati</li>
+    <li>Rimuovere singole categorie associate direttamente dalla tabella prodotti</li>
+    <li>Ricercare prodotti per nome, riferimento, categoria di default o categoria associata</li>
+</ul>
+
+<h2>2. Installazione</h2>
+
+<ol>
+    <li>Carica la cartella <code>mpmovecategories</code> in <code>modules/</code> di PrestaShop</li>
+    <li>Vai nel backoffice &rarr; <em>Moduli &rarr; Gestione moduli</em></li>
+    <li>Cerca "Mp Move Categories" e clicca <em>Installa</em></li>
+    <li>Dopo l'installazione, clicca <em>Configura</em> per accedere all'interfaccia del modulo</li>
+</ol>
+
+<div class="note">
+    <strong>Nota:</strong> Il modulo utilizza l'autoloading PSR-4 tramite <code>composer.json</code>. Se Composer non &egrave; disponibile, il modulo include un fallback autoloader integrato.
+</div>
+
+<h2>3. Interfaccia admin</h2>
+
+<p>L'interfaccia &egrave; composta da tre sezioni principali:</p>
+
+<h3>3.1 Treeview categorie (in alto)</h3>
+
+<p>Due alberi di categorie affiancati orizzontalmente:</p>
+<ul>
+    <li><strong>Categoria di default</strong> &mdash; selezione singola (radio). Imposta la categoria principale dei prodotti.</li>
+    <li><strong>Altre categorie associate</strong> &mdash; selezione multipla (checkbox). Definisce le categorie aggiuntive da associare o eliminare.</li>
+</ul>
+
+<h3>3.2 Pulsanti azione</h3>
+
+<table>
+    <tr>
+        <th>Pulsante</th>
+        <th>Colore</th>
+        <th>Azione</th>
+    </tr>
+    <tr>
+        <td><span class="btn-demo btn-associa">Associa ai prodotti</span></td>
+        <td>Blu (primary)</td>
+        <td>Aggiunge le categorie selezionate ai prodotti mantenendo quelle gi&agrave; esistenti. Imposta anche la categoria di default.</td>
+    </tr>
+    <tr>
+        <td><span class="btn-demo btn-rigenera">Rigenera</span></td>
+        <td>Giallo (warning)</td>
+        <td>Rimuove <strong>tutte</strong> le categorie associate attuali e applica solo quelle selezionate. Imposta anche la categoria di default.</td>
+    </tr>
+    <tr>
+        <td><span class="btn-demo btn-elimina">Elimina categorie</span></td>
+        <td>Rosso (danger)</td>
+        <td>Rimuove le categorie spuntate nel treeview "Altre categorie associate" dai prodotti selezionati. La categoria di default non viene mai rimossa.</td>
+    </tr>
+</table>
+
+<h3>3.3 Tabella prodotti</h3>
+
+<p>La tabella in basso mostra tutti i prodotti con le seguenti colonne:</p>
+<ul>
+    <li><strong>Checkbox</strong> &mdash; selezione del prodotto</li>
+    <li><strong>ID</strong> &mdash; identificativo prodotto (ordinabile)</li>
+    <li><strong>Immagine</strong> &mdash; immagine di copertina</li>
+    <li><strong>Riferimento</strong> &mdash; codice riferimento (ordinabile)</li>
+    <li><strong>Nome</strong> &mdash; nome prodotto (ordinabile)</li>
+    <li><strong>Prezzo</strong> &mdash; prezzo senza IVA (ordinabile)</li>
+    <li><strong>Stato</strong> &mdash; attivo/disattivo</li>
+    <li><strong>Cat. default</strong> &mdash; nome categoria di default (ordinabile)</li>
+    <li><strong>Categorie associate</strong> &mdash; elenco badge con tutte le categorie del prodotto. Ogni badge (tranne la default) ha un'icona <code>&times;</code> per rimuovere la singola associazione</li>
+</ul>
+
+<div class="warning">
+    <strong>Paginazione:</strong> La tabella supporta paginazione server-side con dimensioni pagina: 10, 20, 50, 100, 200, 500, 1000.
+</div>
+
+<h2>4. Ricerca prodotti</h2>
+
+<p>La barra di ricerca in alto alla tabella cerca contemporaneamente su:</p>
+<ul>
+    <li>Nome prodotto</li>
+    <li>Riferimento (SKU)</li>
+    <li>ID prodotto</li>
+    <li>Nome categoria di default</li>
+    <li>Nome delle categorie associate</li>
+</ul>
+
+<h2>5. Flussi operativi</h2>
+
+<h3>5.1 Associare categorie</h3>
+<ol>
+    <li>Seleziona uno o pi&ugrave; prodotti dalla tabella</li>
+    <li>Nel treeview "Categoria di default", seleziona la categoria principale</li>
+    <li>Nel treeview "Altre categorie associate", spunta le categorie aggiuntive</li>
+    <li>Clicca <span class="btn-demo btn-associa">Associa ai prodotti</span></li>
+    <li>Le categorie verranno <strong>aggiunte</strong> a quelle esistenti</li>
+</ol>
+
+<h3>5.2 Rigenerare categorie</h3>
+<ol>
+    <li>Seleziona uno o pi&ugrave; prodotti dalla tabella</li>
+    <li>Seleziona la categoria di default e le categorie associate desiderate</li>
+    <li>Clicca <span class="btn-demo btn-rigenera">Rigenera</span></li>
+    <li>Tutte le categorie precedenti verranno <strong>rimosse</strong> e sostituite con quelle selezionate</li>
+</ol>
+
+<h3>5.3 Eliminare categorie specifiche</h3>
+<ol>
+    <li>Seleziona uno o pi&ugrave; prodotti dalla tabella</li>
+    <li>Nel treeview "Altre categorie associate", spunta le categorie da rimuovere</li>
+    <li>Clicca <span class="btn-demo btn-elimina">Elimina categorie</span></li>
+    <li>Le categorie selezionate verranno rimosse dai prodotti (la default resta)</li>
+</ol>
+
+<h3>5.4 Rimuovere una singola categoria</h3>
+<ol>
+    <li>Nella colonna "Categorie associate" della tabella, trova il badge della categoria da rimuovere</li>
+    <li>Clicca sull'icona <code>&times;</code> accanto al nome della categoria</li>
+    <li>Conferma la rimozione</li>
+</ol>
+
+<h2>6. Struttura file</h2>
+
+<pre><code>mpmovecategories/
+├── mpmovecategories.php              Classe principale del modulo
+├── config.xml                        Configurazione modulo
+├── composer.json                     Autoloading PSR-4
+├── controllers/admin/
+│   └── AdminMpMoveCategoriesController.php   Controller admin + AJAX
+├── src/
+│   ├── Helpers/
+│   │   ├── CategoryHelper.php        Render treeview categorie
+│   │   ├── ProductHelper.php         Formattazione dati prodotto
+│   │   ├── ResponseHelper.php        Risposte JSON AJAX
+│   │   ├── SecurityHelper.php        Controllo permessi
+│   │   └── ConfigHelper.php          Configurazione modulo
+│   └── Repository/
+│       ├── ProductRepository.php     Query prodotti + categorie associate
+│       └── CategoryProductRepository.php  CRUD associazioni prodotto-categoria
+├── views/
+│   ├── templates/admin/
+│   │   └── mpmovecategories.tpl      Template principale admin
+│   ├── css/
+│   │   └── admin.css                 Stili interfaccia admin
+│   └── js/
+│       ├── admin.js                  Entry point applicazione
+│       ├── helpers/
+│       │   ├── MpAjaxHelper.js       Wrapper fetch AJAX
+│       │   └── MpNotificationHelper.js  Notifiche toast
+│       └── components/
+│           ├── MpCategoryTree.js     Interazione treeview
+│           ├── MpProductTable.js     Bootstrap Table + formatters
+│           └── bstable/              Bootstrap Table library
+└── manuale.html                      Questo manuale</code></pre>
+
+<h2>7. Action AJAX</h2>
+
+<table>
+    <tr>
+        <th>Action</th>
+        <th>Metodo</th>
+        <th>Descrizione</th>
+    </tr>
+    <tr>
+        <td><code>getProducts</code></td>
+        <td>GET</td>
+        <td>Lista paginata prodotti con search e sorting</td>
+    </tr>
+    <tr>
+        <td><code>getProductCategories</code></td>
+        <td>GET</td>
+        <td>Categorie di un singolo prodotto</td>
+    </tr>
+    <tr>
+        <td><code>updateCategories</code></td>
+        <td>POST</td>
+        <td>Associa categorie (merge con esistenti)</td>
+    </tr>
+    <tr>
+        <td><code>regenerateCategories</code></td>
+        <td>POST</td>
+        <td>Rigenera categorie (reset completo + nuove)</td>
+    </tr>
+    <tr>
+        <td><code>deleteCategories</code></td>
+        <td>POST</td>
+        <td>Elimina categorie specifiche dai prodotti</td>
+    </tr>
+    <tr>
+        <td><code>removeCategory</code></td>
+        <td>POST</td>
+        <td>Rimuove una singola categoria da un prodotto</td>
+    </tr>
+</table>
+
+<h2>8. Note tecniche</h2>
+
+<ul>
+    <li>Il modulo utilizza <strong>Bootstrap Table</strong> per la tabella prodotti con paginazione server-side</li>
+    <li>I treeview utilizzano il <strong>core PrestaShop TreeView</strong> (<code>HelperTreeCategories</code>)</li>
+    <li>Le chiamate AJAX usano <strong>fetch API</strong> vanilla JS (no dipendenza jQuery per AJAX)</li>
+    <li>I formatters della tabella sono in <code>window.Mpmovecategories</code></li>
+    <li>La paginazione &egrave; stata adattata per compatibilit&agrave; Bootstrap 3 (PrestaShop 1.7.8)</li>
+    <li>La categoria di default non viene mai rimossa durante le operazioni di eliminazione</li>
+</ul>
+
+</body>
+</html>

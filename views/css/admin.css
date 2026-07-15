@@ -1,0 +1,105 @@
+.mpmovecategories-container {
+    margin-top: 20px;
+}
+
+.mpmovecategories-topbar {
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.mpmovecategories-container .panel {
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.mpmovecategories-container .panel-heading {
+    font-weight: 600;
+    font-size: 15px;
+    background: #f5f8fa;
+    border-bottom: 1px solid #dbe6e9;
+}
+
+.mpmovecategories-trees {
+    margin-bottom: 15px;
+}
+
+/* Keep the native PrestaShop HelperTreeCategories look by not overriding .tree styles. */
+
+.mpmovecategories-actions {
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    background: #fff;
+    border: 1px solid #dbe6e9;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mpmovecategories-actions #mpmovecategories-apply:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.mpmovecategories-table .btn-toolbar {
+    margin-bottom: 15px;
+}
+
+.mpmovecategories-selection-info {
+    line-height: 32px;
+    font-size: 13px;
+}
+
+.mpmovecategories-thumb {
+    max-width: 50px;
+    max-height: 50px;
+    border-radius: 3px;
+    border: 1px solid #dbe6e9;
+}
+
+.mpmovecategories-toasts {
+    position: fixed;
+    top: 70px;
+    right: 20px;
+    z-index: 9999;
+    width: 320px;
+}
+
+.mpmovecategories-toast {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    margin-bottom: 10px;
+}
+
+.mpmovecategories-category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.mpmovecategories-category-badge {
+    cursor: default;
+    white-space: normal;
+    margin-bottom: 3px;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.mpmovecategories-category-badge .mpmovecategories-remove-category {
+    cursor: pointer;
+    margin-left: 3px;
+}
+
+/* Bootstrap Table minor tweaks */
+.bootstrap-table .fixed-table-container {
+    border-radius: 4px;
+}
+
+.bootstrap-table .fixed-table-pagination .pagination a {
+    color: #25b9d7;
+}
+
+.bootstrap-table .fixed-table-pagination .pagination .active a {
+    background-color: #25b9d7;
+    border-color: #25b9d7;
+    color: #fff;
+}
